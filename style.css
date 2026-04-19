@@ -1,0 +1,214 @@
+/* Definisi Variabel Warna Hologram */
+:root {
+    --bg-dark: #070b14;
+    --card-bg: #121a2b;
+    /* Kombinasi Hitam, Merah, Ungu, Pink */
+    --hologram-gradient: linear-gradient(45deg, #000000, #ff0000, #800080, #a30c58, #347bdf);
+    --accent-pink: #ff69b4;
+    --text-white: #ffffff;
+}
+
+/* Animasi Pergerakan Warna Hologram */
+@keyframes hologramFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body {
+    background-color: var(--bg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Bingkai Utama Kalkulator */
+.calculator-container {
+    background-color: var(--card-bg);
+    width: 350px;
+    padding: 25px;
+    border-radius: 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.project-title {
+    color: var(--accent-pink);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.names {
+    color: white;
+    font-size: 1.2rem;
+    margin-top: 5px;
+}
+
+/* Layar Display dengan Border Hologram */
+.display-screen {
+    border: 2px solid transparent;
+    background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box, 
+                var(--hologram-gradient) border-box;
+    background-size: 300% 300%;
+    animation: hologramFlow 5s ease infinite;
+    border-radius: 20px;
+    height: 100px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 20px;
+}
+
+/* Teks Angka di Layar dengan Efek Gradasi */
+#result {
+    background: linear-gradient(to right, #ff0000, #ff69b4, #800080);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2.8rem;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Tab Selector Mode */
+.mode-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #800080;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.mode-btn.active {
+    background: var(--hologram-gradient);
+    background-size: 300% 300%;
+    animation: hologramFlow 3s ease infinite;
+    border: none;
+    font-weight: bold;
+}
+
+/* Tombol-Tombol Kalkulator */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    background-color: #1e293b;
+    border: none;
+    border-radius: 15px;
+    color: white;
+    padding: 18px 0;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-op {
+    color: var(--accent-pink);
+}
+
+.btn-ac {
+    color: #ff0000;
+}
+
+.btn-equal {
+    background: var(--hologram-gradient) !important;
+    background-size: 300% 300% !important;
+    animation: hologramFlow 3s ease infinite;
+    color: white !important;
+    grid-row: span 2;
+    font-weight: bold;
+}
+
+.btn-zero {
+    grid-column: span 2;
+}
+
+/* Mode Soal Cerita */
+#nlp-input {
+    width: 100%;
+    height: 130px;
+    background: #0a0f1a;
+    border: 1px solid #800080;
+    border-radius: 15px;
+    padding: 15px;
+    color: white;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    font-family: inherit;
+    resize: none;
+}
+
+.btn-jawaban {
+    width: 100%;
+    padding: 15px;
+    border-radius: 15px;
+    background: var(--hologram-gradient);
+    background-size: 300% 300%;
+    animation: hologramFlow 4s ease infinite;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+}
+
+/* Modal Jawaban */
+.modal {
+    display: none;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    width: 85%;
+    background: var(--card-bg);
+    border: 2px solid transparent;
+    background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box, 
+                var(--hologram-gradient) border-box;
+    background-size: 300% 300%;
+    animation: hologramFlow 5s ease infinite;
+    border-radius: 25px;
+    padding: 20px;
+    position: relative;
+    text-align: center;
+}
+
+.close-button {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    color: white;
+    cursor: pointer;
+    font-size: 24px;
+}
